@@ -486,7 +486,7 @@ command! EpherRun call EpherRun()
 " The fence scanner the markdown gate uses (ADR-0088), defined once
 " globally so a markdown buffer can call it: does the buffer carry
 " one epher fence with content? It mirrors the server's fence
-" grammar exactly (a deliberate copy, crates/lsp/src/markdown.rs):
+" grammar exactly (a deliberate copy, crates/projection/src/markdown.rs):
 " up to three leading spaces, three or more of one fence character,
 " the info string's first word equal to epher case-insensitively, a
 " backtick info string may not contain a backtick, a closing fence

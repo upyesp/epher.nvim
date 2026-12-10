@@ -35,7 +35,7 @@ local has_lsp_config = vim.lsp.config ~= nil
 
 --- The markdown gate (ADR-0088): does the buffer carry one epher
 --- fence with content? Mirrors the server's fence grammar exactly
---- (crates/lsp/src/markdown.rs): up to three leading spaces, three
+--- (crates/projection/src/markdown.rs): up to three leading spaces, three
 --- or more of one fence character, the info string's first word is
 --- "epher" case-insensitively, a backtick info string may not hold
 --- a backtick, a closing fence is the same character at least as
