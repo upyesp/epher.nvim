@@ -51,7 +51,10 @@ local function has_epher_fence(bufnr)
       local indent = line:match("^ *") or ""
       if #indent <= 3 then
         local stripped = line:sub(#indent + 1)
-        local marker = stripped:match("^`{3,}") or stripped:match("^~{3,}")
+        -- Lua patterns have no {3,} quantifier (a vim-regex idiom);
+        -- an unescaped "{3,}" matches literally, so every fence was
+        -- missed. Capture the run of fence characters instead.
+        local marker = stripped:match("^(```+)") or stripped:match("^(~~~+)")
         if marker then
           local ch = marker:sub(1, 1)
           local info = stripped:sub(#marker + 1)
@@ -91,6 +94,11 @@ local function is_runnable(bufnr)
   if vim.bo[bufnr].filetype ~= "markdown" then return false end
   return has_epher_fence(bufnr)
 end
+
+-- Exposed for the test suite (clients/nvim/tests): the gate is the
+-- ADR-0088 contract, asserted against the fence edge cases the server
+-- projection also covers (crates/lsp/tests/markdown.rs).
+M.has_epher_fence = has_epher_fence
 
 --- The results buffer of the last run, so a rerun replaces it
 --- instead of stacking windows.
@@ -476,7 +484,9 @@ local function show_report(src_bufnr, report, pane)
   vim.bo[results_buf].buftype = "nofile"
   vim.bo[results_buf].bufhidden = "wipe"
   vim.bo[results_buf].swapfile = false
-  vim.bo[results_buf].foldmethod = "manual"
+  -- 'foldmethod' is window-local: a vim.bo assignment throws on
+  -- Neovim 0.12 and never set anything anywhere.
+  vim.wo[win].foldmethod = "manual"
   vim.api.nvim_buf_set_var(results_buf, "epher_src_bufnr", src_bufnr)
   vim.api.nvim_buf_set_var(results_buf, "epher_src_lines", src_lines)
   vim.api.nvim_buf_set_var(results_buf, "epher_graphs", graphs)
