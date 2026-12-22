@@ -54,7 +54,8 @@ side panel, no print statements: the editor *is* the calculator.
   `<CR>` on a graph row reopens its SVG; `y` yanks the row's
   verbatim output; waiting on a row shows the verbatim output the
   shaped text hides. Rerunning from the results window re-runs the
-  script. `setup({ pane = "float" })` puts the results in a floating
+  script. Each graph paints its own dark canvas (ADR-0102), so it is
+  legible in any viewer, light or dark. `setup({ pane = "float" })` puts the results in a floating
   window instead of a vertical split.
 
 ![The results window after :EpherRun, with the transcript and the graph path](images/results.png)
